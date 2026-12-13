@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1210" />
+  <meta name="description" content="MemoryDesk — a customer support workspace that remembers what matters." />
+  <title>MemoryDesk — Support workspace</title>
+  <link rel="stylesheet" href="style.css?v=20261213103311" />
+  <link rel="stylesheet" href="speech.css?v=20261213103311" />
+  <link rel="stylesheet" href="account-management.css?v=20261213103311" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MemoryDesk home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-word">Memory<span>Desk</span></span>
+      </a>
+
+      <div class="workspace-label">
+        <span class="workspace-kicker">CUSTOMER SUCCESS</span>
+        <span class="workspace-separator">/</span>
+        <span>Support workspace</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="system-state" id="systemState">
+          <span class="system-dot"></span>
+          <span id="systemStateLabel">Starting workspace</span>
+        </div>
+        <div class="topbar-divider"></div>
+        <label class="memory-control" for="memoryToggle">
+          <span class="memory-control-label">Customer memory</span>
+          <input type="checkbox" id="memoryToggle" checked />
+          <span class="switch" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span class="memory-state" id="memoryState">ON</span>
+        </label>
+        <div class="agent-avatar" title="Support team">S</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="customer-rail surface">
+        <div class="rail-heading">
+          <div>
+            <p class="eyebrow">YOUR INBOX</p>
+            <h1>Customers <span class="count-pill" id="customerCount">03</span></h1>
+          </div>
+          <div class="rail-actions">
+            <button class="icon-button" id="addCustomerButton" type="button" aria-label="Add customer" title="Add customer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh customers" title="Refresh customers">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="customerSearch" type="search" placeholder="Find a customer" autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </label>
+
+        <div class="customer-list-label">
+          <span>RECENT ACCOUNTS</span>
+          <span class="live-indicator"><i></i> LIVE</span>
+        </div>
+        <div class="customer-list" id="customerList" aria-label="Customer list"></div>
+
+        <div class="rail-bottom">
+          <div class="seed-card">
+            <div class="seed-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.4 9.6 20.5 12l-6.1 2.4L12 20.5l-2.4-6.1L3.5 12l6.1-2.4L12 3.5Z"/><path d="m19 3 .8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3Z"/></svg>
+            </div>
+            <div class="seed-copy">
+              <strong>Ready for a demo?</strong>
+              <span>Load realistic ticket memories.</span>
+            </div>
+            <button class="seed-button" id="seedButton" type="button">Seed history</button>
+          </div>
+          <div class="rail-footnote"><span class="lock-icon">◆</span> Customer context stays isolated by account</div>
+        </div>
+      </aside>
+
+      <section class="conversation surface" aria-label="Support conversation">
+        <header class="conversation-header">
+          <div class="profile-lockup">
+            <div class="profile-avatar" id="profileAvatar">MC</div>
+            <div class="profile-name-block">
+              <div class="profile-name-line">
+                <h2 id="profileName">Maria Chen</h2>
+                <span class="profile-status"><i></i> Active</span>
+              </div>
+              <div class="profile-meta"><span id="profileCompany">Acme Robotics</span><span class="meta-dot">·</span><span id="profilePlan">Pro plan</span></div>
+            </div>
+          </div>
+          <div class="conversation-tools">
+            <span class="ticket-chip" id="ticketChip">TICKET #5122</span>
+            <button class="icon-button" id="clearThreadButton" type="button" title="Clear conversation" aria-label="Clear conversation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+            </button>
+            <button class="more-button" id="threadMenuButton" type="button" aria-label="Conversation options">•••</button>
+          </div>
+        </header>
+
+        <div class="conversation-subhead">
+          <div class="thread-label">
+            <span class="thread-label-dot"></span>
+            <span id="threadTitle">Export performance follow-up</span>
+            <span class="thread-date" id="threadDate">5 days ago</span>
+          </div>
+          <div class="context-mode" id="contextMode"><span class="mini-spark">✦</span> Context enabled for this reply</div>
+        </div>
+
+        <div class="chat-scroll" id="chatScroll">
+          <div class="conversation-date"><span></span><time id="conversationDate">MONDAY, DECEMBER 8</time><span></span></div>
+          <div class="demo-thread-note" id="demoThreadNote"><span class="note-glyph">✦</span> Recent ticket preview <span>·</span> Demo transcript</div>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="typing-row" id="typingRow" hidden>
+            <div class="agent-mini-avatar">M</div>
+            <div class="typing-bubble"><span></span><span></span><span></span><em>MemoryDesk is thinking</em></div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <textarea id="chatInput" rows="1" placeholder="Write a thoughtful reply…" aria-label="Write a reply"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-hint"><span class="composer-memory-icon">✦</span><span id="composerHint">Replying with Maria’s saved context</span></div>
+              <div class="composer-actions">
+                <span class="enter-hint">↵ to send</span>
+                <button class="send-button" id="sendButton" type="submit">
+                  <span>Send reply</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="composer-disclaimer">MemoryDesk can make mistakes. Verify account actions before confirming them.</div>
+        </div>
+      </section>
+
+      <aside class="insights-rail">
+        <section class="memory-overview surface">
+          <div class="insights-heading">
+            <div class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 0 0-3.4 4.3A4.3 4.3 0 0 0 6 17.2a3.4 3.4 0 0 0 6 2.2V5.2A3.4 3.4 0 0 0 9 4.5ZM15 4.5a3.5 3.5 0 0 1 3.4 4.3 4.3 4.3 0 0 1-.4 8.4 3.4 3.4 0 0 1-6 2.2V5.2A3.4 3.4 0 0 1 15 4.5Z"/><path d="M8.2 10.3h1.5m5.6 0h.7M8.4 14h1.4m5.4 0h.8"/></svg></div>
+            <div>
+              <p class="eyebrow">HINDSIGHT MEMORY</p>
+              <h2>Customer context</h2>
+            </div>
+            <span class="memory-live-chip" id="memoryLiveChip"><i></i> ON</span>
+          </div>
+
+          <div class="memory-stat-row">
+            <div><span class="memory-stat-value" id="memoryCount">03</span><span class="memory-stat-label">memories</span></div>
+            <span class="memory-stat-divider"></span>
+            <div><span class="memory-stat-value" id="ticketCount">03</span><span class="memory-stat-label">past tickets</span></div>
+          </div>
+
+          <div class="memory-use-card" id="memoryUseCard">
+            <div class="memory-use-top"><span class="use-status-dot"></span><span>USED IN THIS REPLY</span></div>
+            <p id="memoryUseText">Send a reply to see what customer context the agent used.</p>
+          </div>
+
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">ACCOUNT MEMORY</p>
+              <h3>What we know</h3>
+            </div>
+            <button class="quiet-button" id="refreshMemoriesButton" type="button" title="Refresh memories">↻</button>
+          </div>
+          <div class="memory-list" id="memoryList"></div>
+
+          <div class="memory-foot">
+            <span class="privacy-mark">◈</span>
+            <span>Only this customer’s memories are available to the agent.</span>
+          </div>
+        </section>
+
+        <section class="account-card surface">
+          <div class="section-title-row">
+            <div><p class="eyebrow">ACCOUNT SNAPSHOT</p><h3>Relationship notes</h3></div>
+            <span class="account-spark">✦</span>
+          </div>
+          <div class="account-note" id="accountNote">Maria values clear ETAs and has a board review coming up.</div>
+          <div class="account-footer"><span class="account-plan" id="accountPlan">PRO ACCOUNT</span><span id="accountOpenTickets">1 open ticket</span></div>
+        </section>
+
+        <button class="clear-memory-button" id="clearMemoryButton" type="button">Clear all customer memories</button>
+      </aside>
+    </main>
+
+    <dialog class="account-dialog" id="addCustomerDialog" aria-labelledby="addCustomerTitle">
+      <form class="account-form" id="addCustomerForm">
+        <div class="account-form-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER ACCOUNT</p>
+            <h2 id="addCustomerTitle">Add customer</h2>
+          </div>
+          <button class="icon-button" id="closeAddCustomerButton" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label for="customerNameInput">Customer name</label>
+        <input id="customerNameInput" name="name" type="text" maxlength="100" required />
+        <label for="customerCompanyInput">Company</label>
+        <input id="customerCompanyInput" name="company" type="text" maxlength="120" required />
+        <label for="customerPlanInput">Plan</label>
+        <select id="customerPlanInput" name="plan">
+          <option>Free</option>
+          <option>Pro</option>
+          <option>Enterprise</option>
+        </select>
+        <div class="account-form-actions">
+          <button class="cancel-button" id="cancelAddCustomerButton" type="button">Cancel</button>
+          <button class="send-button" type="submit">Add account</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js?v=20261213103311"></script>
+</body>
+</html>

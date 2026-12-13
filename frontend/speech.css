@@ -1,0 +1,42 @@
+.message-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.listen-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: transparent;
+  color: #a7b2ba;
+  font: 500 10px var(--sans);
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+.listen-button::before {
+  content: "▶";
+  color: var(--amber);
+  font-size: 9px;
+}
+
+.listen-button:hover,
+.listen-button:focus-visible {
+  border-color: #ffad6855;
+  background: #ffad680c;
+  color: var(--text);
+}
+
+.listen-button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.listen-button.is-speaking::before {
+  content: "■";
+  color: #ff896d;
+}
