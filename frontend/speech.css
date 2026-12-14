@@ -11,8 +11,8 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 5px 8px;
-  background: transparent;
-  color: #a7b2ba;
+  background: #fff;
+  color: var(--sub);
   font: 500 10px var(--sans);
   cursor: pointer;
   transition: color .15s, border-color .15s, background .15s;
@@ -20,15 +20,15 @@
 
 .listen-button::before {
   content: "▶";
-  color: var(--amber);
+  color: var(--violet);
   font-size: 9px;
 }
 
 .listen-button:hover,
 .listen-button:focus-visible {
-  border-color: #ffad6855;
-  background: #ffad680c;
-  color: var(--text);
+  border-color: #c9c4ff;
+  background: var(--violet-soft);
+  color: var(--violet-dark);
 }
 
 .listen-button:focus-visible {
@@ -38,5 +38,5 @@
 
 .listen-button.is-speaking::before {
   content: "■";
-  color: #ff896d;
+  color: var(--coral);
 }

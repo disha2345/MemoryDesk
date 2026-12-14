@@ -22,9 +22,27 @@ class ChatRequest(BaseModel):
     memory_enabled: bool = True
 
 
+class ReplyComparisonRequest(BaseModel):
+    customer_id: str
+    message: str = Field(min_length=1, max_length=4000)
+
+
 class MemorySnippet(BaseModel):
+    id: Optional[str] = None
     text: str
     type: Optional[str] = None  # world | experience | observation | mental_model
+    source: Optional[str] = None
+    date: Optional[str] = None
+    pinned: bool = False
+    editable: bool = True
+
+
+class MemoryEditRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+class MemoryPinRequest(BaseModel):
+    pinned: bool
 
 
 class ChatResponse(BaseModel):
@@ -37,3 +55,9 @@ class ChatResponse(BaseModel):
 class MemoryListResponse(BaseModel):
     customer_id: str
     memories: List[MemorySnippet]
+
+
+class ReplyComparisonResponse(BaseModel):
+    with_memory: str
+    without_memory: str
+    recalled_memories: List[MemorySnippet] = Field(default_factory=list)

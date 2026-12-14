@@ -6,6 +6,7 @@ makes a memory demo land. Instead of starting every demo customer from zero,
 we backfill 2-3 past tickets per customer into their Hindsight bank so the
 FIRST live message in the demo already shows the agent recalling real history.
 """
+import re
 from typing import List
 
 from hindsight_memory import ensure_bank, retain_ticket
@@ -63,6 +64,16 @@ PAST_TICKETS = {
 }
 
 
+def ticket_provenance(content: str) -> dict[str, str]:
+    match = re.search(r"Ticket\s+(#\d+)(?:\s+\(([^)]*)\))?", content)
+    if not match:
+        return {"source": "Past support ticket"}
+    provenance = {"source": f"Ticket {match.group(1)}"}
+    if match.group(2):
+        provenance["date"] = match.group(2).strip()
+    return provenance
+
+
 def run(force: bool = False) -> dict:
     """Create demo customers' banks and backfill their ticket history."""
     summary = {}
@@ -70,7 +81,13 @@ def run(force: bool = False) -> dict:
         ensure_bank(customer.id, customer.name)
         tickets = PAST_TICKETS.get(customer.id, [])
         for ticket_text in tickets:
-            retain_ticket(customer.id, ticket_text)
+            provenance = ticket_provenance(ticket_text)
+            retain_ticket(
+                customer.id,
+                ticket_text,
+                context=provenance["source"],
+                metadata=provenance,
+            )
         summary[customer.id] = len(tickets)
     return summary
 

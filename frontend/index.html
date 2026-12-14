@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b1210" />
+  <meta name="theme-color" content="#f6f5f0" />
   <meta name="description" content="MemoryDesk — a customer support workspace that remembers what matters." />
-  <title>MemoryDesk — Support workspace</title>
-  <link rel="stylesheet" href="style.css?v=20261213103311" />
-  <link rel="stylesheet" href="speech.css?v=20261213103311" />
-  <link rel="stylesheet" href="account-management.css?v=20261213103311" />
+  <title>MemoryDesk — context that carries over</title>
+  <link rel="stylesheet" href="style.css?v=20261214164314" />
+  <link rel="stylesheet" href="speech.css?v=20261214164314" />
 </head>
 <body>
   <div class="app-shell">
@@ -19,19 +18,20 @@
       </a>
 
       <div class="workspace-label">
-        <span class="workspace-kicker">CUSTOMER SUCCESS</span>
+        <span class="workspace-kicker">MEMORY IN MOTION</span>
         <span class="workspace-separator">/</span>
-        <span>Support workspace</span>
+        <span>Customer desk</span>
       </div>
 
       <div class="topbar-actions">
+        <button class="tour-button" id="demoTourButton" type="button"><span class="tour-button-label">Quick tour</span><span aria-hidden="true">↗</span></button>
         <div class="system-state" id="systemState">
           <span class="system-dot"></span>
           <span id="systemStateLabel">Starting workspace</span>
         </div>
         <div class="topbar-divider"></div>
         <label class="memory-control" for="memoryToggle">
-          <span class="memory-control-label">Customer memory</span>
+          <span class="memory-control-label">Recall</span>
           <input type="checkbox" id="memoryToggle" checked />
           <span class="switch" aria-hidden="true"><span class="switch-knob"></span></span>
           <span class="memory-state" id="memoryState">ON</span>
@@ -44,8 +44,8 @@
       <aside class="customer-rail surface">
         <div class="rail-heading">
           <div>
-            <p class="eyebrow">YOUR INBOX</p>
-            <h1>Customers <span class="count-pill" id="customerCount">03</span></h1>
+            <p class="eyebrow">THE RELATIONSHIP DESK</p>
+            <h1>People <span class="count-pill" id="customerCount">03</span></h1>
           </div>
           <div class="rail-actions">
             <button class="icon-button" id="addCustomerButton" type="button" aria-label="Add customer" title="Add customer">
@@ -59,13 +59,13 @@
 
         <label class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <input id="customerSearch" type="search" placeholder="Find a customer" autocomplete="off" />
+          <input id="customerSearch" type="search" placeholder="Search people or companies" autocomplete="off" />
           <kbd>⌘ K</kbd>
         </label>
 
         <div class="customer-list-label">
-          <span>RECENT ACCOUNTS</span>
-          <span class="live-indicator"><i></i> LIVE</span>
+          <span>IN YOUR ORBIT</span>
+          <span class="live-indicator"><i></i> SYNCED</span>
         </div>
         <div class="customer-list" id="customerList" aria-label="Customer list"></div>
 
@@ -75,8 +75,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.4 9.6 20.5 12l-6.1 2.4L12 20.5l-2.4-6.1L3.5 12l6.1-2.4L12 3.5Z"/><path d="m19 3 .8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3Z"/></svg>
             </div>
             <div class="seed-copy">
-              <strong>Ready for a demo?</strong>
-              <span>Load realistic ticket memories.</span>
+              <strong>Give the demo a heartbeat</strong>
+              <span>Bring a few customer stories into view.</span>
             </div>
             <button class="seed-button" id="seedButton" type="button">Seed history</button>
           </div>
@@ -97,7 +97,7 @@
             </div>
           </div>
           <div class="conversation-tools">
-            <span class="ticket-chip" id="ticketChip">TICKET #5122</span>
+            <span class="ticket-chip" id="ticketChip">CASE #5122</span>
             <button class="icon-button" id="clearThreadButton" type="button" title="Clear conversation" aria-label="Clear conversation">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
             </button>
@@ -130,6 +130,10 @@
             <div class="composer-bottom">
               <div class="composer-hint"><span class="composer-memory-icon">✦</span><span id="composerHint">Replying with Maria’s saved context</span></div>
               <div class="composer-actions">
+                <button class="compare-button" id="compareButton" type="button" aria-label="Compare replies with and without customer memory">
+                  <span aria-hidden="true">⇄</span>
+                  <span class="compare-button-label">Compare</span>
+                </button>
                 <span class="enter-hint">↵ to send</span>
                 <button class="send-button" id="sendButton" type="submit">
                   <span>Send reply</span>
@@ -147,8 +151,8 @@
           <div class="insights-heading">
             <div class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 0 0-3.4 4.3A4.3 4.3 0 0 0 6 17.2a3.4 3.4 0 0 0 6 2.2V5.2A3.4 3.4 0 0 0 9 4.5ZM15 4.5a3.5 3.5 0 0 1 3.4 4.3 4.3 4.3 0 0 1-.4 8.4 3.4 3.4 0 0 1-6 2.2V5.2A3.4 3.4 0 0 1 15 4.5Z"/><path d="M8.2 10.3h1.5m5.6 0h.7M8.4 14h1.4m5.4 0h.8"/></svg></div>
             <div>
-              <p class="eyebrow">HINDSIGHT MEMORY</p>
-              <h2>Customer context</h2>
+              <p class="eyebrow">MEMORY SIGNAL</p>
+              <h2>The context layer</h2>
             </div>
             <span class="memory-live-chip" id="memoryLiveChip"><i></i> ON</span>
           </div>
@@ -160,8 +164,18 @@
           </div>
 
           <div class="memory-use-card" id="memoryUseCard">
-            <div class="memory-use-top"><span class="use-status-dot"></span><span>USED IN THIS REPLY</span></div>
+            <div class="memory-use-top"><span class="use-status-dot"></span><span>RECALL TRACE</span></div>
             <p id="memoryUseText">Send a reply to see what customer context the agent used.</p>
+          </div>
+
+          <div class="memory-constellation" aria-hidden="true">
+            <span class="constellation-ring ring-one"></span>
+            <span class="constellation-ring ring-two"></span>
+            <span class="constellation-core">M</span>
+            <i class="constellation-node node-one"></i>
+            <i class="constellation-node node-two"></i>
+            <i class="constellation-node node-three"></i>
+            <span class="constellation-caption">SIGNALS, CONNECTED</span>
           </div>
 
           <div class="section-title-row">
@@ -217,8 +231,99 @@
         </div>
       </form>
     </dialog>
+
+    <dialog class="account-dialog memory-edit-dialog" id="memoryEditDialog" aria-labelledby="memoryEditTitle">
+      <form class="account-form" id="memoryEditForm">
+        <div class="account-form-heading">
+          <div>
+            <p class="eyebrow">MEMORY CORRECTION</p>
+            <h2 id="memoryEditTitle">Update this detail</h2>
+          </div>
+          <button class="icon-button" id="closeMemoryEditButton" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label for="memoryTextInput">Corrected memory</label>
+        <textarea id="memoryTextInput" name="text" rows="5" maxlength="2000" required></textarea>
+        <p class="memory-edit-hint">This correction applies only to the selected customer.</p>
+        <div class="account-form-actions">
+          <button class="cancel-button" id="cancelMemoryEditButton" type="button">Cancel</button>
+          <button class="send-button" id="saveMemoryEditButton" type="submit">Save correction</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="account-dialog comparison-dialog" id="comparisonDialog" aria-labelledby="comparisonTitle">
+      <div class="comparison-content">
+        <div class="comparison-heading">
+          <div>
+            <p class="eyebrow">CONTROLLED COMPARISON</p>
+            <h2 id="comparisonTitle">What changes when MemoryDesk remembers?</h2>
+          </div>
+          <button class="icon-button" id="closeComparisonButton" type="button" aria-label="Close comparison">×</button>
+        </div>
+        <div class="comparison-prompt">
+          <span>THE SAME CUSTOMER ASKED</span>
+          <p id="comparisonPrompt"></p>
+        </div>
+        <div class="comparison-grid">
+          <section class="comparison-card comparison-without">
+            <div class="comparison-card-heading">
+              <span class="comparison-mark">0</span>
+              <div><h3>Without memory</h3><span>First-touch response</span></div>
+            </div>
+            <p class="comparison-reply" id="withoutMemoryReply"></p>
+          </section>
+          <section class="comparison-card comparison-with">
+            <div class="comparison-card-heading">
+              <span class="comparison-mark">✦</span>
+              <div><h3>With customer memory</h3><span>Context-aware response</span></div>
+            </div>
+            <p class="comparison-reply" id="withMemoryReply"></p>
+          </section>
+        </div>
+        <div class="comparison-sources">
+          <p class="eyebrow">SAVED CONTEXT USED FOR THE SECOND DRAFT</p>
+          <div id="comparisonSources"></div>
+        </div>
+        <div class="comparison-footer">
+          <p>Same customer, same message and recent conversation. Neither draft is saved.</p>
+          <button class="cancel-button" id="doneComparisonButton" type="button">Done</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="account-dialog tour-dialog" id="demoTourDialog" aria-labelledby="tourStepTitle">
+      <div class="tour-layout">
+        <div class="tour-art" id="tourArtwork" aria-hidden="true">
+          <span class="tour-art-label" id="tourArtLabel"></span>
+          <span class="tour-art-orbit"></span>
+          <span class="tour-art-core">M</span>
+          <i class="tour-art-node tour-node-one"></i>
+          <i class="tour-art-node tour-node-two"></i>
+          <i class="tour-art-node tour-node-three"></i>
+          <span class="tour-art-caption">CUSTOMER CONTEXT<br />THAT TRAVELS</span>
+        </div>
+        <div class="tour-copy">
+          <div class="tour-topline">
+            <span class="eyebrow">A 60-SECOND WALKTHROUGH</span>
+            <button class="icon-button" id="closeTourButton" type="button" aria-label="Close tour">×</button>
+          </div>
+          <div class="tour-progress">
+            <span id="tourStepCount">01 / 03</span>
+            <div id="tourProgressDots" aria-hidden="true"></div>
+          </div>
+          <p class="eyebrow">MEMORYDESK FIELD GUIDE</p>
+          <h2 id="tourStepTitle"></h2>
+          <p class="tour-step-copy" id="tourStepCopy"></p>
+          <div class="tour-callout" id="tourCallout"></div>
+          <div class="tour-actions">
+            <button class="cancel-button" id="tourBackButton" type="button">Back</button>
+            <button class="send-button" id="tourNextButton" type="button"><span id="tourNextLabel">Next step</span><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
-  <script src="app.js?v=20261213103311"></script>
+  <script src="app.js?v=20261214164314"></script>
 </body>
 </html>
